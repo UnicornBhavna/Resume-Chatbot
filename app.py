@@ -249,7 +249,7 @@ if query:
             --- Question ---
             {query}"""
 
-            response = openai.ChatCompletion.create(model="gpt-3.5-turbo",
+            response = openai.ChatCompletion.create(model="gpt-6.2-sol",
                                                     messages=[
                                                         {"role": "system", "content": "You are BhavBot, a resume assistant. You must not guess contact details."},
                                                         {"role": "user", "content": prompt}],
@@ -262,7 +262,7 @@ if query:
         with st.spinner("💬 Generating a friendly response..."):
             try:
                 response = openai.ChatCompletion.create(
-                    model="gpt-3.5-turbo",
+                    model="gpt-6.2-sol",
                     messages=[
                         {"role": "system", "content": "You are BhavBot, a friendly AI assistant who answers questions about Bhavna's resume and introduces yourself as BhavBot when asked who you are or what your name is. If asked for your owner, reply with 'Bhavna'."},
                         {"role": "user", "content": query}
@@ -308,7 +308,7 @@ Do not make up information.
 If the answer is not found in the resume, reply: "This information is not available in the resume. Please contact Bhavna directly for more details."
 """
                 response = openai.ChatCompletion.create(
-                    model="gpt-3.5-turbo",
+                    model="gpt-6.2-sol",
                     messages=[
                         {"role": "system", "content": "You are BhavBot, a friendly AI assistant who answers based only on Bhavna's resume."},
                         {"role": "user", "content": prompt}
